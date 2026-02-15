@@ -1,0 +1,100 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "Website project: \"Cricket Tweets\" featuring a gallery of famous international cricketers and a section for famous international cricket records; contact-by-email feature deferred due to email-sending being disabled.",
+  "architectural_notes": [
+    "Defer contact form/email sending until email capability is enabled; build remaining site features first."
+  ],
+  "known_issues": [
+    "Email sending is disabled for the account; contact form feature is blocked until enabled/paid."
+  ],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-create-the-website-app-shell-with-the-site-title-cricket-tweets-and-a-clear-navigation-structure-that-includes-at-minimum-home-cricketers-gallery-records-and-contact",
+      "title": "Create the website app shell with the site title \"Cricket Tweets\" and a clear navigation structure that includes at minimum: Home, Cricketers Gallery, Records, and Contact.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-cricketers-gallery-ui-that-renders-the-cricketers-dataset-as-a-responsive-image-gallery-grid-with-card-style-presentation-including-name-captions-and-basic-accessibility-alt-text-images-must-be-loaded-from-the-stored-public-image-urls",
+      "title": "Build the \"Cricketers Gallery\" UI that renders the cricketers dataset as a responsive image gallery (grid) with card-style presentation, including name captions and basic accessibility (alt text). Images must be loaded from the stored public image URLs.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-the-records-ui-that-displays-famous-international-cricket-records-from-the-backend-in-a-readable-layout-table-or-cards-with-basic-filtering-sorting-controls-e-g-by-category-or-era-implemented-fully-on-the-frontend",
+      "title": "Build the \"Records\" UI that displays famous international cricket records from the backend in a readable layout (table or cards) with basic filtering/sorting controls (e.g., by category or era) implemented fully on the frontend.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-contact-section-that-provides-a-mailto-link-to-trnahuja-gmail-com-e-g-a-write-to-us-button-do-not-implement-email-sending-or-a-backend-contact-form-submission",
+      "title": "Add a \"Contact\" section that provides a mailto link to trnahuja@gmail.com (e.g., a \"Write to us\" button). Do not implement email sending or a backend contact form submission.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-establish-a-coherent-visual-theme-for-the-site-colors-typography-spacing-and-components-appropriate-for-a-cricket-focused-media-gallery-site-and-apply-it-consistently-across-all-pages-avoid-blue-purple-as-primary-branding-colors",
+      "title": "Establish a coherent visual theme for the site (colors, typography, spacing, and components) appropriate for a cricket-focused media/gallery site, and apply it consistently across all pages. Avoid blue/purple as primary branding colors.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-integrate-frontend-data-fetching-using-react-query-to-load-cricketers-and-records-from-the-backend-canister-including-caching-and-standard-loading-error-ui-states",
+      "title": "Integrate frontend data fetching using React Query to load cricketers and records from the backend canister, including caching and standard loading/error UI states.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Create website titled \"Cricket Tweets\"",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Add a picture gallery of famous international cricketers (using public image URLs provided)",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add a section displaying famous international cricket records/history data",
+      "reqIds": [],
+      "status": "in_progress"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Add a \"Contact us\" option to email trnahuja@gmail.com (contact form/email sending)",
+      "reqIds": [],
+      "status": "blocked"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Implement a backend data model and query API for (a) a list of famous international cricketers (name + image URL + optional country/era), and (b) a list of famous international cricket records (record title + holder + value + year/period + short description). Seed the canister with an initial curated dataset so the app works without external APIs.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Cricket Tweets",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

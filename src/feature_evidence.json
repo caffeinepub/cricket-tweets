@@ -1,0 +1,130 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-the-website-app-shell-with-the-site-title-cricket-tweets-and-a-clear-navigation-structure-that-includes-at-minimum-home-cricketers-gallery-records-and-contact",
+      "featureTitle": "Create the website app shell with the site title \"Cricket Tweets\" and a clear navigation structure that includes at minimum: Home, Cricketers Gallery, Records, and Contact.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/App.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/GalleryPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/RecordsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-cricketers-gallery-ui-that-renders-the-cricketers-dataset-as-a-responsive-image-gallery-grid-with-card-style-presentation-including-name-captions-and-basic-accessibility-alt-text-images-must-be-loaded-from-the-stored-public-image-urls",
+      "featureTitle": "Build the \"Cricketers Gallery\" UI that renders the cricketers dataset as a responsive image gallery (grid) with card-style presentation, including name captions and basic accessibility (alt text). Images must be loaded from the stored public image URLs.",
+      "files": [
+        "frontend/src/components/cricket/CricketerCard.tsx",
+        "frontend/src/components/cricket/CricketerGrid.tsx",
+        "frontend/src/pages/GalleryPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-records-ui-that-displays-famous-international-cricket-records-from-the-backend-in-a-readable-layout-table-or-cards-with-basic-filtering-sorting-controls-e-g-by-category-or-era-implemented-fully-on-the-frontend",
+      "featureTitle": "Build the \"Records\" UI that displays famous international cricket records from the backend in a readable layout (table or cards) with basic filtering/sorting controls (e.g., by category or era) implemented fully on the frontend.",
+      "files": [
+        "frontend/src/components/cricket/RecordsControls.tsx",
+        "frontend/src/components/cricket/RecordsTable.tsx",
+        "frontend/src/pages/RecordsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-contact-section-that-provides-a-mailto-link-to-trnahuja-gmail-com-e-g-a-write-to-us-button-do-not-implement-email-sending-or-a-backend-contact-form-submission",
+      "featureTitle": "Add a \"Contact\" section that provides a mailto link to trnahuja@gmail.com (e.g., a \"Write to us\" button). Do not implement email sending or a backend contact form submission.",
+      "files": [
+        "frontend/src/pages/ContactPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-establish-a-coherent-visual-theme-for-the-site-colors-typography-spacing-and-components-appropriate-for-a-cricket-focused-media-gallery-site-and-apply-it-consistently-across-all-pages-avoid-blue-purple-as-primary-branding-colors",
+      "featureTitle": "Establish a coherent visual theme for the site (colors, typography, spacing, and components) appropriate for a cricket-focused media/gallery site, and apply it consistently across all pages. Avoid blue/purple as primary branding colors.",
+      "files": [
+        "frontend/src/components/cricket/CricketerCard.tsx",
+        "frontend/src/components/cricket/RecordsTable.tsx",
+        "frontend/src/components/layout/SiteLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-integrate-frontend-data-fetching-using-react-query-to-load-cricketers-and-records-from-the-backend-canister-including-caching-and-standard-loading-error-ui-states",
+      "featureTitle": "Integrate frontend data fetching using React Query to load cricketers and records from the backend canister, including caching and standard loading/error UI states.",
+      "files": [
+        "frontend/src/main.tsx",
+        "frontend/src/pages/GalleryPage.tsx",
+        "frontend/src/pages/RecordsPage.tsx",
+        "frontend/src/queries/cricketQueries.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

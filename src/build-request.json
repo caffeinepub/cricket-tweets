@@ -1,0 +1,150 @@
+{
+  "kind": "build_request",
+  "title": "Cricket Tweets: cricketer gallery and famous records (contact via mail link)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create the website app shell with the site title \"Cricket Tweets\" and a clear navigation structure that includes at minimum: Home, Cricketers Gallery, Records, and Contact.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website with title cricket tweets"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header (or hero) prominently displays the title \"Cricket Tweets\".",
+        "Users can navigate to Gallery, Records, and Contact sections/pages from anywhere in the app.",
+        "All user-facing text is in English."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a backend data model and query API for (a) a list of famous international cricketers (name + image URL + optional country/era), and (b) a list of famous international cricket records (record title + holder + value + year/period + short description). Seed the canister with an initial curated dataset so the app works without external APIs.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "use the picture gallery of all the famous international cricketers and also get data of famous international records of cricket history"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend exposes query methods to fetch the full cricketers list and the full records list.",
+        "Backend returns deterministic, non-empty seeded data on first deploy.",
+        "Data is served without relying on any external database or third-party API."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build the \"Cricketers Gallery\" UI that renders the cricketers dataset as a responsive image gallery (grid) with card-style presentation, including name captions and basic accessibility (alt text). Images must be loaded from the stored public image URLs.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "use the picture gallery of all the famous international cricketers"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Gallery displays a responsive grid of cricketer cards with image + name.",
+        "Each image has meaningful alt text based on the cricketer name.",
+        "If an image fails to load, the UI shows a graceful fallback state (e.g., placeholder panel + name still visible)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build the \"Records\" UI that displays famous international cricket records from the backend in a readable layout (table or cards) with basic filtering/sorting controls (e.g., by category or era) implemented fully on the frontend.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "get data of famous international records of cricket history"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Records are fetched from the backend and rendered in a structured format including at least: record title, holder, value, and year/period.",
+        "User can apply at least one filter or sort interaction in the UI without backend changes.",
+        "Loading and error states are shown while fetching records."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a \"Contact\" section that provides a mailto link to trnahuja@gmail.com (e.g., a \"Write to us\" button). Do not implement email sending or a backend contact form submission.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-4"
+        ],
+        "quotes": [
+          "It should also have an option to write us on our mail id trnahuja@gmail.com",
+          "Would you like me to build the site without the email feature for now? Yes"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The Contact UI includes a clickable mailto link/button that opens the user’s email client addressed to trnahuja@gmail.com.",
+        "No email-sending logic is implemented in the backend.",
+        "The UI clearly indicates contact is via the user’s email app (not an in-site message submission)."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Establish a coherent visual theme for the site (colors, typography, spacing, and components) appropriate for a cricket-focused media/gallery site, and apply it consistently across all pages. Avoid blue/purple as primary branding colors.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Create a website with title cricket tweets"
+        ]
+      },
+      "acceptanceCriteria": [
+        "A consistent theme is applied across header, navigation, gallery cards, and records layout.",
+        "Primary colors are not blue/purple unless explicitly used as accents; the overall theme reads as intentional and cohesive.",
+        "Layouts are responsive and look good on mobile and desktop."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Integrate frontend data fetching using React Query to load cricketers and records from the backend canister, including caching and standard loading/error UI states.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "use the picture gallery... and also get data of famous international records"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Frontend uses React Query for fetching cricketers and records.",
+        "Both datasets are cached and not refetched unnecessarily on simple navigation.",
+        "Loading spinners/skeletons and error messages are implemented for each dataset fetch."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not implement email sending; account email-sending capability is disabled, so contact must be limited to a mailto link for now.",
+    "Backend must remain a single Motoko actor (all Motoko logic in backend/main.mo when present).",
+    "Do not modify any files under frontend/src/components/ui or other immutable paths listed in SYSTEM_CONTEXT; compose them instead."
+  ],
+  "nonGoals": [
+    "Adding third-party cricket APIs or web scraping for live records/data.",
+    "User accounts, admin panels, or CMS for managing cricketers/records.",
+    "Real-time features (chat, websockets, live feeds).",
+    "Implementing an in-app contact form that sends emails."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

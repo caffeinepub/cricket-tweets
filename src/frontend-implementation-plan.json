@@ -1,0 +1,193 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Cricket Tweets (frontend): gallery, records, contact mail link",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create the app shell with site title and persistent navigation to Home, Cricketers Gallery, Records, and Contact.",
+      "acceptanceCriteria": [
+        "The header (or hero) prominently displays the title \"Cricket Tweets\".",
+        "Users can navigate to Gallery, Records, and Contact sections/pages from anywhere in the app.",
+        "All user-facing text is in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the root app component that sets up routing and renders a shared layout (header + nav + main content) with routes for Home, Cricketers Gallery, Records, and Contact."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout component that renders the global header with the \"Cricket Tweets\" title and a clear nav linking to the required sections/pages. Use shadcn-ui primitives (e.g., Button) for consistent navigation styling; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home page content (English-only) introducing the site and linking users to Gallery/Records/Contact via the shared navigation."
+        },
+        {
+          "path": "frontend/src/pages/GalleryPage.tsx",
+          "operation": "create",
+          "description": "Create the Cricketers Gallery page container and wire it into routing (content implemented further under REQ-3/REQ-7)."
+        },
+        {
+          "path": "frontend/src/pages/RecordsPage.tsx",
+          "operation": "create",
+          "description": "Create the Records page container and wire it into routing (content implemented further under REQ-4/REQ-7)."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create the Contact page container and wire it into routing (content implemented further under REQ-5)."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Verify the document title is set to \"Cricket Tweets\" and language metadata is appropriate for an English-only UI."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build a responsive cricketers image gallery grid with accessible captions/alt text and graceful image-failure fallback.",
+      "acceptanceCriteria": [
+        "Gallery displays a responsive grid of cricketer cards with image + name.",
+        "Each image has meaningful alt text based on the cricketer name.",
+        "If an image fails to load, the UI shows a graceful fallback state (e.g., placeholder panel + name still visible)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/cricket/CricketerCard.tsx",
+          "operation": "create",
+          "description": "Create a card component to display a cricketer image and name caption, including meaningful alt text and an onError fallback state. Use shadcn-ui Card for card styling; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cricket/CricketerGrid.tsx",
+          "operation": "create",
+          "description": "Create a responsive grid component that renders a list of cricketers as cards (mobile-to-desktop grid breakpoints) and keeps the name visible even when an image fails."
+        },
+        {
+          "path": "frontend/src/pages/GalleryPage.tsx",
+          "operation": "modify",
+          "description": "Render the gallery grid and connect it to React Query-powered data loading (hooks added under REQ-7), including loading and error UI states."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build the Records UI with readable structured layout and at least one frontend-only filter or sort control plus loading/error states.",
+      "acceptanceCriteria": [
+        "Records are fetched from the backend and rendered in a structured format including at least: record title, holder, value, and year/period.",
+        "User can apply at least one filter or sort interaction in the UI without backend changes.",
+        "Loading and error states are shown while fetching records."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/cricket/RecordsTable.tsx",
+          "operation": "create",
+          "description": "Create a records presentation component (table or card list) that renders title, holder, value, and year/period, plus optional description in a readable way. Use shadcn-ui Table (and/or Card) for structure and consistent styling; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cricket/RecordsControls.tsx",
+          "operation": "create",
+          "description": "Create frontend-only filtering/sorting controls (e.g., a Select to filter by year/period bucket or a text filter on holder/title, plus a sort toggle). Use shadcn-ui Select/Input/Button components as appropriate; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RecordsPage.tsx",
+          "operation": "modify",
+          "description": "Fetch records via the React Query hook (added under REQ-7), show loading/error states, and apply filter/sort interactions fully on the frontend before rendering the structured records layout."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add a Contact section with a mailto link to trnahuja@gmail.com and no in-app email sending.",
+      "acceptanceCriteria": [
+        "The Contact UI includes a clickable mailto link/button that opens the user’s email client addressed to trnahuja@gmail.com.",
+        "No email-sending logic is implemented in the backend.",
+        "The UI clearly indicates contact is via the user’s email app (not an in-site message submission)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Implement Contact content including a clear mailto link/button to trnahuja@gmail.com (e.g., \"Write to us\"), explicitly stating it opens the user’s email app. Use shadcn-ui Button for the call-to-action; Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Apply a cohesive cricket-media theme (responsive, consistent typography/spacing/components) avoiding blue/purple as primary branding colors.",
+      "acceptanceCriteria": [
+        "A consistent theme is applied across header, navigation, gallery cards, and records layout.",
+        "Primary colors are not blue/purple unless explicitly used as accents; the overall theme reads as intentional and cohesive.",
+        "Layouts are responsive and look good on mobile and desktop."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles/Tailwind layers including CSS variables for theme tokens (primary/secondary/background/foreground) using a cricket-appropriate palette (e.g., green/gold/neutral) and avoiding blue/purple as primary colors."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Adjust Tailwind theme extensions (if needed) to support the site’s palette/typography/spacing and ensure responsive container behavior remains consistent."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent layout spacing, typography, and responsive header/nav styling so the theme is used across all pages. Use shadcn-ui components where appropriate; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cricket/CricketerCard.tsx",
+          "operation": "modify",
+          "description": "Align gallery card styling to the global theme (spacing, typography, hover/focus states) while keeping accessibility and fallback behavior intact. Use shadcn-ui Card patterns; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/cricket/RecordsTable.tsx",
+          "operation": "modify",
+          "description": "Align records layout styling to the global theme (table/card spacing, typography, responsive behavior). Use shadcn-ui Table/Card patterns; Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Use React Query to fetch cricketers and records from the backend canister with caching and standard loading/error UI states.",
+      "acceptanceCriteria": [
+        "Frontend uses React Query for fetching cricketers and records.",
+        "Both datasets are cached and not refetched unnecessarily on simple navigation.",
+        "Loading spinners/skeletons and error messages are implemented for each dataset fetch."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/backendClient.ts",
+          "operation": "create",
+          "description": "Create a small frontend backend-client wrapper that uses the core-infrastructure backend connection configuration to call backend canister methods getCricketers() and getRecords() (typed using frontend/src/backend.d.ts)."
+        },
+        {
+          "path": "frontend/src/queries/cricketQueries.ts",
+          "operation": "create",
+          "description": "Create React Query hooks (e.g., useCricketers, useRecords) that call the backend client, configure reasonable caching/stale times, and expose loading/error states to pages."
+        },
+        {
+          "path": "frontend/src/pages/GalleryPage.tsx",
+          "operation": "modify",
+          "description": "Use the React Query cricketers hook to fetch and cache the cricketers list, rendering skeleton/spinner on load and a clear error message state on failure. Use shadcn-ui Skeleton/Alert equivalents if available; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/RecordsPage.tsx",
+          "operation": "modify",
+          "description": "Use the React Query records hook to fetch and cache the records list, rendering skeleton/spinner on load and a clear error message state on failure. Use shadcn-ui Skeleton/Alert equivalents if available; Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Confirm React Query QueryClient configuration is appropriate for caching across navigation (and adjust default options if needed) without adding authentication requirements."
+        }
+      ]
+    }
+  ]
+}

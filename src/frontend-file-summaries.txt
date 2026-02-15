@@ -1,0 +1,15 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for Home, Gallery, Records, and Contact pages, all wrapped in a shared SiteLayout component.",
+  "frontend/src/components/layout/SiteLayout.tsx": "Shared layout component with sticky header navigation, Cricket Tweets branding with Trophy icon, responsive nav menu, and footer with caffeine.ai attribution.",
+  "frontend/src/pages/HomePage.tsx": "Landing page featuring hero section with Cricket Tweets branding, welcome message, and three feature cards linking to Gallery, Records, and Contact sections.",
+  "frontend/src/pages/GalleryPage.tsx": "Gallery page that fetches and displays cricketers using React Query with loading skeletons, error handling, and CricketerGrid component.",
+  "frontend/src/pages/RecordsPage.tsx": "Records page with search and sort controls, fetches cricket records via React Query, and displays filtered/sorted results in RecordsTable component.",
+  "frontend/src/pages/ContactPage.tsx": "Contact page with email card featuring mailto link button to trnahuja@gmail.com, clearly indicating it opens the user's email client.",
+  "frontend/src/components/cricket/CricketerCard.tsx": "Card component displaying cricketer image with graceful fallback on error, name, country, and era with hover effects and accessibility features.",
+  "frontend/src/components/cricket/CricketerGrid.tsx": "Responsive grid layout component that renders an array of CricketerCard components in a 1-4 column grid based on screen size.",
+  "frontend/src/components/cricket/RecordsTable.tsx": "Card-based records display component showing title, description, holder, value, and year with Trophy icons and responsive layout.",
+  "frontend/src/components/cricket/RecordsControls.tsx": "Filter and sort controls for records page featuring search input with icon and sort toggle button for A-Z/Z-A ordering.",
+  "frontend/src/queries/cricketQueries.ts": "React Query hooks (useCricketers and useRecords) that fetch data from backend actor with 5-minute cache and proper loading states.",
+  "frontend/src/index.css": "Global styles with OKLCH color system featuring cricket-themed green and gold palette for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with cricket-themed color tokens, Inter font family, and extended design system utilities."
+}
